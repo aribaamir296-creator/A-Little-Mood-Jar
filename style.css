@@ -1,0 +1,948 @@
+/* ==========================================================================
+   A LITTLE MOOD JAR — CSS STYLESHEET
+   Design Aesthetic: Soft, cozy, dreamy digital-journal aesthetic.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Properties / Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Fonts */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Light Theme (Warm Cream / Ivory Journal) */
+  --bg-primary: #FAF6F0;
+  --bg-surface: rgba(255, 255, 255, 0.72);
+  --bg-surface-solid: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --border-subtle: rgba(180, 165, 150, 0.22);
+  --border-focus: rgba(160, 140, 120, 0.45);
+  
+  --text-main: #332D29;
+  --text-muted: #79716B;
+  --text-light: #A39B93;
+
+  /* Ambient Glows */
+  --glow-1: rgba(240, 207, 215, 0.45);
+  --glow-2: rgba(205, 222, 214, 0.4);
+
+  /* Glass Jar */
+  --jar-glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.15) 100%);
+  --jar-glass-border: rgba(255, 255, 255, 0.85);
+  --jar-glass-shadow: 0 16px 38px rgba(120, 100, 85, 0.12), inset 0 0 20px rgba(255, 255, 255, 0.6);
+  --jar-cork-bg: linear-gradient(180deg, #D4AF8B 0%, #B88E68 100%);
+  --jar-cork-shadow: 0 4px 10px rgba(110, 80, 50, 0.2);
+  --jar-ground-shadow: rgba(110, 95, 80, 0.18);
+
+  /* Mood Palette (Muted Pastels) */
+  /* Happy: Dusty Pink */
+  --mood-happy-main: #D97E94;
+  --mood-happy-bg: rgba(247, 218, 225, 0.55);
+  --mood-happy-border: #E8A7B7;
+  --mood-happy-glow: rgba(217, 126, 148, 0.3);
+
+  /* Calm: Sage Green */
+  --mood-calm-main: #689682;
+  --mood-calm-bg: rgba(215, 233, 225, 0.55);
+  --mood-calm-border: #98BCAE;
+  --mood-calm-glow: rgba(104, 150, 130, 0.3);
+
+  /* Tired: Soft Blue */
+  --mood-tired-main: #6B94BD;
+  --mood-tired-bg: rgba(216, 231, 245, 0.55);
+  --mood-tired-border: #9BB8D7;
+  --mood-tired-glow: rgba(107, 148, 189, 0.3);
+
+  /* Motivated: Warm Gold / Honey */
+  --mood-motivated-main: #C89238;
+  --mood-motivated-bg: rgba(250, 236, 206, 0.55);
+  --mood-motivated-border: #E4BC72;
+  --mood-motivated-glow: rgba(200, 146, 56, 0.3);
+
+  /* Sad: Soft Lavender */
+  --mood-sad-main: #967EBA;
+  --mood-sad-bg: rgba(234, 224, 247, 0.55);
+  --mood-sad-border: #BAA6D9;
+  --mood-sad-glow: rgba(150, 126, 186, 0.3);
+
+  /* Card Shadow & Details */
+  --card-shadow: 0 14px 34px rgba(100, 85, 70, 0.08), 0 2px 8px rgba(100, 85, 70, 0.04);
+  --btn-shadow: 0 4px 12px rgba(90, 75, 65, 0.06);
+
+  /* Transitions */
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: all 0.2s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Dark Mode Theme Overrides (Cozy Plum / Charcoal)
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --bg-primary: #1C1823;
+  --bg-surface: rgba(38, 33, 49, 0.72);
+  --bg-surface-solid: #262131;
+  --bg-card: rgba(38, 33, 49, 0.85);
+  --border-subtle: rgba(230, 215, 245, 0.1);
+  --border-focus: rgba(230, 215, 245, 0.25);
+  
+  --text-main: #F3ECE6;
+  --text-muted: #BDB4AE;
+  --text-light: #837A74;
+
+  --glow-1: rgba(140, 85, 115, 0.25);
+  --glow-2: rgba(75, 105, 110, 0.22);
+
+  /* Dark Glass Jar */
+  --jar-glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+  --jar-glass-border: rgba(255, 255, 255, 0.3);
+  --jar-glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 0 25px rgba(255, 255, 255, 0.15);
+  --jar-cork-bg: linear-gradient(180deg, #9C7959 0%, #76573C 100%);
+  --jar-cork-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  --jar-ground-shadow: rgba(0, 0, 0, 0.45);
+
+  /* Dark Mood Accents (Luminous Muted Tones) */
+  --mood-happy-main: #F0A6B8;
+  --mood-happy-bg: rgba(240, 166, 184, 0.16);
+  --mood-happy-border: rgba(240, 166, 184, 0.35);
+  --mood-happy-glow: rgba(240, 166, 184, 0.25);
+
+  --mood-calm-main: #8FC4AE;
+  --mood-calm-bg: rgba(143, 196, 174, 0.16);
+  --mood-calm-border: rgba(143, 196, 174, 0.35);
+  --mood-calm-glow: rgba(143, 196, 174, 0.25);
+
+  --mood-tired-main: #97C0E8;
+  --mood-tired-bg: rgba(151, 192, 232, 0.16);
+  --mood-tired-border: rgba(151, 192, 232, 0.35);
+  --mood-tired-glow: rgba(151, 192, 232, 0.25);
+
+  --mood-motivated-main: #EFC577;
+  --mood-motivated-bg: rgba(239, 197, 119, 0.16);
+  --mood-motivated-border: rgba(239, 197, 119, 0.35);
+  --mood-motivated-glow: rgba(239, 197, 119, 0.25);
+
+  --mood-sad-main: #C2ADE5;
+  --mood-sad-bg: rgba(194, 173, 229, 0.16);
+  --mood-sad-border: rgba(194, 173, 229, 0.35);
+  --mood-sad-glow: rgba(194, 173, 229, 0.25);
+
+  --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
+  --btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   2. Base & Reset
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background Ambient Lighting Blobs */
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  transition: background 0.5s ease;
+}
+
+.glow-1 {
+  width: 380px;
+  height: 380px;
+  background: var(--glow-1);
+  top: -80px;
+  left: -80px;
+}
+
+.glow-2 {
+  width: 420px;
+  height: 420px;
+  background: var(--glow-2);
+  bottom: -100px;
+  right: -80px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Top Navigation & Theme Switcher
+   -------------------------------------------------------------------------- */
+.top-nav {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+  transition: var(--transition-smooth);
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-focus);
+  background: var(--bg-surface-solid);
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(0);
+}
+
+.theme-icon {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+/* Icon visibility based on theme */
+[data-theme="light"] .moon-icon {
+  display: inline-block;
+}
+[data-theme="light"] .sun-icon {
+  display: none;
+}
+
+[data-theme="dark"] .moon-icon {
+  display: none;
+}
+[data-theme="dark"] .sun-icon {
+  display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   4. Layout Container & Header
+   -------------------------------------------------------------------------- */
+.app-container {
+  width: 100%;
+  max-width: 680px;
+  padding: 3.5rem 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  text-align: center;
+}
+
+.app-header {
+  margin-bottom: 2rem;
+}
+
+.app-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 5vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-main);
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+}
+
+.app-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+  color: var(--text-muted);
+  font-weight: 400;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   5. Glass Jar Component (Pure CSS)
+   -------------------------------------------------------------------------- */
+.jar-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2.2rem;
+  width: 100%;
+}
+
+.jar-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  animation: jarFloat 5.5s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.jar-wrapper:hover {
+  transform: translateY(-4px);
+}
+
+/* Jar Cork Lid */
+.jar-cork {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+.jar-cork-top {
+  width: 68px;
+  height: 14px;
+  background: var(--jar-cork-bg);
+  border-radius: 8px 8px 3px 3px;
+  box-shadow: var(--jar-cork-shadow);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.jar-cork-body {
+  width: 58px;
+  height: 12px;
+  background: var(--jar-cork-bg);
+  border-radius: 2px 2px 4px 4px;
+  filter: brightness(0.93);
+  margin-top: -1px;
+}
+
+/* String tied around jar neck */
+.jar-string {
+  position: absolute;
+  bottom: -4px;
+  width: 76px;
+  height: 3px;
+  background: #C4976B;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Little hanging heart tag */
+.jar-tag {
+  position: absolute;
+  top: 18px;
+  right: -10px;
+  width: 18px;
+  height: 18px;
+  background: #FAF0E4;
+  color: #D97E94;
+  border: 1px solid #D4AF8B;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  transform: rotate(15deg);
+  animation: tagSwing 3.5s ease-in-out infinite;
+  transform-origin: top left;
+}
+
+/* Jar Neck / Glass Rim */
+.jar-neck {
+  width: 78px;
+  height: 14px;
+  background: var(--jar-glass-bg);
+  border: 2px solid var(--jar-glass-border);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  margin-top: -2px;
+  z-index: 3;
+}
+
+/* Jar Glass Main Body */
+.jar-body {
+  position: relative;
+  width: 154px;
+  height: 195px;
+  background: var(--jar-glass-bg);
+  border: 2.5px solid var(--jar-glass-border);
+  border-radius: 36px 36px 42px 42px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--jar-glass-shadow);
+  overflow: hidden;
+  z-index: 2;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* Glossy Highlights / Reflections */
+.glass-reflection-left {
+  position: absolute;
+  top: 15px;
+  left: 12px;
+  width: 10px;
+  height: 130px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-radius: 10px;
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+
+.glass-reflection-right {
+  position: absolute;
+  top: 30px;
+  right: 14px;
+  width: 4px;
+  height: 90px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.glass-reflection-rim {
+  position: absolute;
+  bottom: 8px;
+  left: 20px;
+  right: 20px;
+  height: 8px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 80%);
+  pointer-events: none;
+}
+
+/* Floating Hearts Container */
+.jar-hearts-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 10px;
+}
+
+/* Individual Heart inside Jar */
+.floating-heart {
+  position: absolute;
+  display: inline-block;
+  user-select: none;
+  pointer-events: none;
+  font-size: 1.15rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  animation: heartDrift var(--duration, 4s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Jar Ground Soft Shadow */
+.jar-shadow {
+  width: 110px;
+  height: 14px;
+  background: var(--jar-ground-shadow);
+  border-radius: 50%;
+  filter: blur(6px);
+  margin-top: 8px;
+  animation: shadowPulse 5.5s ease-in-out infinite;
+}
+
+/* Animations for the Jar */
+@keyframes jarFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.6deg);
+  }
+}
+
+@keyframes shadowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(0.85);
+    opacity: 0.45;
+  }
+}
+
+@keyframes tagSwing {
+  0%, 100% {
+    transform: rotate(12deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes heartDrift {
+  0% {
+    transform: translateY(0px) translateX(0px) rotate(var(--rot-start, -6deg)) scale(var(--scale, 1));
+  }
+  50% {
+    transform: translateY(-16px) translateX(var(--drift-x, 6px)) rotate(var(--rot-mid, 8deg)) scale(var(--scale, 1));
+  }
+  100% {
+    transform: translateY(-30px) translateX(var(--drift-x-end, -5px)) rotate(var(--rot-end, -10deg)) scale(var(--scale, 1));
+  }
+}
+
+/* Active flutter when a mood is selected */
+.jar-fluttering .floating-heart {
+  animation: heartFlutter 0.75s ease-in-out !important;
+}
+
+@keyframes heartFlutter {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  35% {
+    transform: scale(1.35) translateY(-25px) rotate(18deg);
+  }
+  65% {
+    transform: scale(1.15) translateY(-10px) rotate(-14deg);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Mood Selection Section
+   -------------------------------------------------------------------------- */
+.mood-section {
+  width: 100%;
+  margin-bottom: 2.2rem;
+}
+
+.mood-prompt-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.mood-buttons-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.mood-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: var(--btn-shadow);
+  transition: var(--transition-smooth);
+  user-select: none;
+  outline: none;
+}
+
+.mood-btn .mood-heart-icon {
+  font-size: 1rem;
+  transition: transform 0.25s ease;
+}
+
+.mood-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.mood-btn:active {
+  transform: translateY(0);
+}
+
+.mood-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Specific Mood Colors & Active States */
+/* Happy */
+.mood-btn[data-mood="happy"] .mood-heart-icon {
+  color: var(--mood-happy-main);
+}
+.mood-btn[data-mood="happy"]:hover {
+  background: var(--mood-happy-bg);
+  border-color: var(--mood-happy-border);
+}
+.mood-btn[data-mood="happy"].active {
+  background: var(--mood-happy-bg);
+  border-color: var(--mood-happy-main);
+  color: var(--mood-happy-main);
+  box-shadow: 0 4px 18px var(--mood-happy-glow);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Calm */
+.mood-btn[data-mood="calm"] .mood-heart-icon {
+  color: var(--mood-calm-main);
+}
+.mood-btn[data-mood="calm"]:hover {
+  background: var(--mood-calm-bg);
+  border-color: var(--mood-calm-border);
+}
+.mood-btn[data-mood="calm"].active {
+  background: var(--mood-calm-bg);
+  border-color: var(--mood-calm-main);
+  color: var(--mood-calm-main);
+  box-shadow: 0 4px 18px var(--mood-calm-glow);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Tired */
+.mood-btn[data-mood="tired"] .mood-heart-icon {
+  color: var(--mood-tired-main);
+}
+.mood-btn[data-mood="tired"]:hover {
+  background: var(--mood-tired-bg);
+  border-color: var(--mood-tired-border);
+}
+.mood-btn[data-mood="tired"].active {
+  background: var(--mood-tired-bg);
+  border-color: var(--mood-tired-main);
+  color: var(--mood-tired-main);
+  box-shadow: 0 4px 18px var(--mood-tired-glow);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Motivated */
+.mood-btn[data-mood="motivated"] .mood-heart-icon {
+  color: var(--mood-motivated-main);
+}
+.mood-btn[data-mood="motivated"]:hover {
+  background: var(--mood-motivated-bg);
+  border-color: var(--mood-motivated-border);
+}
+.mood-btn[data-mood="motivated"].active {
+  background: var(--mood-motivated-bg);
+  border-color: var(--mood-motivated-main);
+  color: var(--mood-motivated-main);
+  box-shadow: 0 4px 18px var(--mood-motivated-glow);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Sad */
+.mood-btn[data-mood="sad"] .mood-heart-icon {
+  color: var(--mood-sad-main);
+}
+.mood-btn[data-mood="sad"]:hover {
+  background: var(--mood-sad-bg);
+  border-color: var(--mood-sad-border);
+}
+.mood-btn[data-mood="sad"].active {
+  background: var(--mood-sad-bg);
+  border-color: var(--mood-sad-main);
+  color: var(--mood-sad-main);
+  box-shadow: 0 4px 18px var(--mood-sad-glow);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* --------------------------------------------------------------------------
+   7. Quote Section & Card
+   -------------------------------------------------------------------------- */
+.quote-section {
+  width: 100%;
+  max-width: 580px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  padding: 2rem 1.8rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--card-shadow);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+/* Initial State */
+.quote-initial-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.initial-heart-icon {
+  font-size: 1.8rem;
+  color: var(--mood-happy-main);
+  opacity: 0.6;
+  animation: pulseGentle 2.5s ease-in-out infinite;
+  margin-bottom: 0.75rem;
+}
+
+.initial-hint-text {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+@keyframes pulseGentle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.85;
+  }
+}
+
+/* Active Quote Content */
+.quote-card-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeInSlideUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.quote-card-content.hidden {
+  display: none;
+}
+
+.quote-card-content.fade-out {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Selected Mood Badge */
+.selected-mood-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+  background: var(--active-mood-bg, var(--mood-happy-bg));
+  color: var(--active-mood-color, var(--mood-happy-main));
+  border: 1px solid var(--active-mood-border, var(--mood-happy-border));
+  transition: var(--transition-smooth);
+}
+
+.badge-heart {
+  font-size: 0.8rem;
+}
+
+/* "Your heart says..." Lead */
+.quote-lead-prompt {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-light);
+  margin-bottom: 0.9rem;
+}
+
+/* Quote Box & Typography */
+.quote-box {
+  position: relative;
+  width: 100%;
+  padding: 0.2rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.quote-mark {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--active-mood-color, var(--text-light));
+  opacity: 0.35;
+  position: absolute;
+  user-select: none;
+}
+
+.quote-mark-open {
+  top: -10px;
+  left: 0;
+}
+
+.quote-mark-close {
+  bottom: -22px;
+  right: 0;
+}
+
+.quote-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 3.8vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--text-main);
+  transition: color 0.3s ease;
+}
+
+/* "Another Heart ♥" Action Button */
+.quote-actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.another-heart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--bg-surface-solid);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-subtle);
+  box-shadow: var(--btn-shadow);
+  transition: var(--transition-smooth);
+}
+
+.another-heart-btn .btn-heart {
+  color: var(--active-mood-color, var(--mood-happy-main));
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.another-heart-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: var(--active-mood-border, var(--border-focus));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.another-heart-btn:hover .btn-heart {
+  transform: scale(1.3) rotate(8deg);
+}
+
+.another-heart-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes fadeInSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Footer & Creator Credit
+   -------------------------------------------------------------------------- */
+.app-footer {
+  margin-top: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.footer-blessing {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.creator-credit {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-light);
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+
+/* --------------------------------------------------------------------------
+   9. Responsive Design Tweaks
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .app-container {
+    padding: 3.8rem 1rem 2rem;
+  }
+
+  .top-nav {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .theme-toggle-text {
+    display: none;
+  }
+
+  .theme-toggle-btn {
+    padding: 0.45rem 0.6rem;
+  }
+
+  .mood-buttons-grid {
+    gap: 0.5rem;
+  }
+
+  .mood-btn {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.88rem;
+  }
+
+  .quote-section {
+    padding: 1.6rem 1.2rem;
+  }
+
+  .quote-box {
+    padding: 0.2rem 0.8rem;
+  }
+
+  .jar-body {
+    width: 140px;
+    height: 180px;
+  }
+}

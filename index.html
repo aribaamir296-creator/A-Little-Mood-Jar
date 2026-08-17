@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Mood Jar — Daily Heartwarming Quotes</title>
+  <meta name="description" content="A cute, interactive mood-based quote jar filled with floating hearts. Choose how you feel and receive gentle, comforting words." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient background lighting blobs -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Theme Toggle Button in Top-Right -->
+  <header class="top-nav">
+    <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle dark and light theme" title="Switch Theme">
+      <span class="theme-icon sun-icon" aria-hidden="true">☀️</span>
+      <span class="theme-icon moon-icon" aria-hidden="true">🌙</span>
+      <span class="theme-toggle-text" id="themeToggleText">Dark Mode</span>
+    </button>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="app-container">
+
+    <!-- Header Section -->
+    <header class="app-header">
+      <h1 class="app-title">A LITTLE MOOD JAR</h1>
+      <p class="app-subtitle">Pick what you're feeling, and let your heart choose a little something for you.</p>
+    </header>
+
+    <!-- Main Glass Jar Section -->
+    <section class="jar-section" aria-label="Interactive Glass Jar">
+      <div class="jar-wrapper" id="jarWrapper">
+        
+        <!-- Jar Lid / Cork -->
+        <div class="jar-cork">
+          <div class="jar-cork-top"></div>
+          <div class="jar-cork-body"></div>
+          <div class="jar-string"></div>
+          <div class="jar-tag" title="A little jar of love">♥</div>
+        </div>
+
+        <!-- Jar Lip / Neck -->
+        <div class="jar-neck"></div>
+
+        <!-- Jar Glass Body -->
+        <div class="jar-body" id="jarBody">
+          <!-- Glass Reflections & Specular Highlights -->
+          <div class="glass-reflection-left"></div>
+          <div class="glass-reflection-right"></div>
+          <div class="glass-reflection-rim"></div>
+
+          <!-- Floating Hearts Inside The Jar -->
+          <div class="jar-hearts-container" id="jarHeartsContainer">
+            <!-- Hearts are populated and managed dynamically via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Jar Base Ground Shadow -->
+        <div class="jar-shadow"></div>
+      </div>
+    </section>
+
+    <!-- Mood Selection Section -->
+    <section class="mood-section" aria-labelledby="moodPromptHeading">
+      <h2 id="moodPromptHeading" class="mood-prompt-title">How are you feeling today?</h2>
+      
+      <div class="mood-buttons-grid" role="group" aria-label="Select your mood">
+        <!-- Happy (Dusty Pink) -->
+        <button class="mood-btn" data-mood="happy" id="mood-happy" aria-label="Select Happy mood">
+          <span class="mood-heart-icon" aria-hidden="true">♥</span>
+          <span class="mood-name">Happy</span>
+        </button>
+
+        <!-- Calm (Sage Green) -->
+        <button class="mood-btn" data-mood="calm" id="mood-calm" aria-label="Select Calm mood">
+          <span class="mood-heart-icon" aria-hidden="true">♥</span>
+          <span class="mood-name">Calm</span>
+        </button>
+
+        <!-- Tired (Soft Blue) -->
+        <button class="mood-btn" data-mood="tired" id="mood-tired" aria-label="Select Tired mood">
+          <span class="mood-heart-icon" aria-hidden="true">♥</span>
+          <span class="mood-name">Tired</span>
+        </button>
+
+        <!-- Motivated (Warm Yellow/Gold) -->
+        <button class="mood-btn" data-mood="motivated" id="mood-motivated" aria-label="Select Motivated mood">
+          <span class="mood-heart-icon" aria-hidden="true">♥</span>
+          <span class="mood-name">Motivated</span>
+        </button>
+
+        <!-- Sad (Soft Lavender) -->
+        <button class="mood-btn" data-mood="sad" id="mood-sad" aria-label="Select Sad mood">
+          <span class="mood-heart-icon" aria-hidden="true">♥</span>
+          <span class="mood-name">Sad</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Quote Display Card Section -->
+    <section class="quote-section" aria-live="polite" id="quoteSection">
+      
+      <!-- Initial State (Before selecting a mood) -->
+      <div class="quote-initial-state" id="quoteInitialState">
+        <div class="initial-heart-icon" aria-hidden="true">♥</div>
+        <p class="initial-hint-text">Choose a mood and pick a little heart.</p>
+      </div>
+
+      <!-- Active Quote State (Revealed after selecting a mood) -->
+      <div class="quote-card-content hidden" id="quoteCardContent">
+        <!-- Mood Indicator Badge -->
+        <div class="selected-mood-badge" id="selectedMoodBadge">
+          <span class="badge-heart">♥</span>
+          <span class="badge-label" id="badgeMoodName">Happy</span>
+        </div>
+
+        <!-- Lead prompt -->
+        <p class="quote-lead-prompt">Your heart says...</p>
+
+        <!-- Quote Text & Decoration -->
+        <div class="quote-box">
+          <span class="quote-mark quote-mark-open" aria-hidden="true">“</span>
+          <blockquote class="quote-text" id="quoteText">
+            Let yourself enjoy the good moments.
+          </blockquote>
+          <span class="quote-mark quote-mark-close" aria-hidden="true">”</span>
+        </div>
+
+        <!-- Another Heart Button -->
+        <div class="quote-actions">
+          <button class="another-heart-btn" id="anotherHeartBtn" aria-label="Get another quote from this mood">
+            <span>Another Heart</span>
+            <span class="btn-heart" aria-hidden="true">♥</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Footer & Creator Credit -->
+    <footer class="app-footer">
+      <p class="footer-blessing">Take what you need today ♥</p>
+      <p class="creator-credit">crafted by areeba_aamir</p>
+    </footer>
+
+  </main>
+
+  <!-- Main JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
